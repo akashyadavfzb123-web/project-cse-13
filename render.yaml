@@ -1,0 +1,34 @@
+# Render Blueprint for the CampusDrive backend.
+# Create a Blueprint in Render and point it at this repo. Fill the secret
+# variables marked sync:false in the Render dashboard.
+# Docs: docs/STAGE-9-DEPLOYMENT.md
+
+services:
+  - type: web
+    name: campusdrive-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: campusdrive
+      # Comma separated frontend origins, no trailing slash.
+      # Example: https://campusdrive.vercel.app
+      - key: FRONTEND_URL
+        sync: false
+      - key: ROLL_NO
+        value: "2500320100128"
+      - key: COMMIT
+        value: dev
