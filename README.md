@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CampusDrive
 
 Multi-tenant SaaS file vault for **Cloud Hackathon 2026 — Problem 3**.
@@ -264,3 +265,6 @@ Short version:
 - [docs/STAGE-8-BONUS.md](docs/STAGE-8-BONUS.md) — dedup, usage chart, preview
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — architecture and flow diagrams
 - [docs/STAGE-9-DEPLOYMENT.md](docs/STAGE-9-DEPLOYMENT.md) — Render and Vercel deployment
+=======
+# project-cse-13
+>>>>>>> a6d3776ed5dd3a9f52229b127a2958d246ef3f68
