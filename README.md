@@ -132,6 +132,7 @@ Copy `backend/.env.example` to `backend/.env` and fill it:
 | `SUPABASE_STORAGE_BUCKET` | no | `campusdrive` |
 | `PORT` | no | `4000` locally. Render sets it in production |
 | `NODE_ENV` | no | `development` locally, `production` on Render |
+| `HOST` | no | Bind address. Empty means `127.0.0.1` in development and `0.0.0.0` in production. Do not set on Render |
 | `FRONTEND_URL` | yes in prod | Comma separated origins, no trailing slash |
 | `ROLL_NO` | yes for health | Your roll number, e.g. `2500320100128` |
 | `COMMIT` | no | Short commit hash, or `dev` |
@@ -226,7 +227,7 @@ Error JSON shape: `{ "error": "CODE", "message": "..." }`. Quota errors also inc
 
 Configs included:
 
-- `render.yaml` — Render Blueprint: Node web service, root `backend`, build `npm ci --omit=dev`, start `npm start`, health check `/health`, free plan.
+- `render.yaml` — Render Blueprint: Node 22 web service, root `backend`, build `npm ci --omit=dev`, start `npm start`, health check `/health`, free plan, auto deploy on new commits.
 - `vercel.json` — Vercel build from repo root: builds `frontend`, outputs `frontend/dist`, rewrites all paths to `/index.html` for client-side routes including `/s/:token`.
 - `frontend/vercel.json` — same SPA rewrites if you set Vercel Root Directory to `frontend`.
 

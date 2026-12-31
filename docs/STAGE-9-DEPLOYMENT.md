@@ -8,7 +8,7 @@ Render and Supabase.
 
 | File | What it does |
 | --- | --- |
-| `render.yaml` | Render Blueprint for the backend: Node web service, root `backend`, build `npm ci --omit=dev`, start `npm start`, health check `/health`, free plan |
+| `render.yaml` | Render Blueprint for the backend: Node 22 web service, root `backend`, build `npm ci --omit=dev`, start `npm start`, health check `/health`, free plan, auto deploy on new commits |
 | `vercel.json` | Vercel config for deploying from repo root: builds `frontend`, outputs `frontend/dist`, rewrites every path to `/index.html` for React Router routes such as `/app/*` and `/s/:token` |
 | `frontend/vercel.json` | Same Vite + SPA rewrite config if you set Vercel Root Directory to `frontend` |
 | `.gitignore` | Keeps `.env` files, `node_modules`, `dist` and local tool folders out of git |
@@ -77,6 +77,7 @@ Important: `backend/.env` and `frontend/.env` must not be committed. They are in
 | Key | Value |
 | --- | --- |
 | `NODE_ENV` | `production` |
+| `NODE_VERSION` | `22` (pins the Node version on Render; `render.yaml` sets this) |
 | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
 | `SUPABASE_ANON_KEY` | Publishable / anon key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Secret / service-role key (secret) |
