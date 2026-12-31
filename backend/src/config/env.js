@@ -4,12 +4,25 @@ import dotenv from 'dotenv';
 // On a host with no .env file, real environment variables stay in effect.
 dotenv.config({ override: true });
 
+function normalizeOrigin(value) {
+  return String(value || '').trim().replace(/\/+$/, '');
+}
+
 function parseList(value) {
   return String(value || '')
     .split(',')
-    .map((item) => item.trim())
+    .map(normalizeOrigin)
     .filter(Boolean);
 }
+
+const nodeEnv = process.env.NODE_ENV || 'development';
+
+// Keep the deployed frontend origin working even if FRONTEND_URL is missing
+// or has an old value. Extra origins can still be added with FRONTEND_URL.
+const defaultFrontendUrls =
+  nodeEnv === 'production'
+    ? ['https://project-cse-13-1.onrender.com']
+    : ['http://localhost:5173', 'http://127.0.0.1:5173'];
 
 function parsePort(value) {
   if (value === undefined || value === '') return 4000;
@@ -21,9 +34,11 @@ function parsePort(value) {
 }
 
 export const env = Object.freeze({
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
   port: parsePort(process.env.PORT),
-  frontendUrls: parseList(process.env.FRONTEND_URL || 'http://localhost:5173'),
+  frontendUrls: Object.freeze([
+    ...new Set([...defaultFrontendUrls, ...parseList(process.env.FRONTEND_URL)]),
+  ]),
   supabaseUrl: process.env.SUPABASE_URL || '',
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',

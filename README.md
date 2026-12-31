@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # CampusDrive
 
 Multi-tenant SaaS file vault for **Cloud Hackathon 2026 — Problem 3**.
@@ -7,7 +6,7 @@ Multi-tenant SaaS file vault for **Cloud Hackathon 2026 — Problem 3**.
 - **Stack:** React + Vite + Tailwind (frontend), Node.js + Express (backend), Supabase Auth + PostgreSQL + Storage (data layer)
 - **Hosting plan:** Vercel (frontend), Render (backend), Supabase (managed services)
 
-> Deployment status: deployment configs are ready. Public URLs will be added here after the first Render and Vercel deploy. Steps are in [docs/STAGE-9-DEPLOYMENT.md](docs/STAGE-9-DEPLOYMENT.md).
+> **Live deployment (Render):** frontend https://project-cse-13-1.onrender.com · backend https://project-cse-13.onrender.com · health https://project-cse-13.onrender.com/health. Steps are in [docs/STAGE-9-DEPLOYMENT.md](docs/STAGE-9-DEPLOYMENT.md).
 
 ## What it does
 
@@ -265,6 +264,3 @@ Short version:
 - [docs/STAGE-8-BONUS.md](docs/STAGE-8-BONUS.md) — dedup, usage chart, preview
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — architecture and flow diagrams
 - [docs/STAGE-9-DEPLOYMENT.md](docs/STAGE-9-DEPLOYMENT.md) — Render and Vercel deployment
-=======
-# project-cse-13
->>>>>>> a6d3776ed5dd3a9f52229b127a2958d246ef3f68

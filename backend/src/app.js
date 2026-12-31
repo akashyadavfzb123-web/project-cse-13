@@ -26,7 +26,11 @@ app.use(
   }),
 );
 
-// Allow only the frontend origins in FRONTEND_URL.
+// Allow only the frontend origins from env.frontendUrls (FRONTEND_URL plus
+// the deployed frontend origin). No wildcard, and no cookies are used: the
+// frontend sends the Supabase access token in the Authorization header.
+// Registered before body parsing, rate limits and all routes so OPTIONS
+// preflight requests get CORS headers without hitting auth checks.
 app.use(
   cors({
     origin(origin, callback) {
@@ -42,10 +46,17 @@ app.use(
         ),
       );
     },
-    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'Accept',
+      'Origin',
+      'X-Requested-With',
+    ],
     // Cross-origin frontends need this header to read download file names.
     exposedHeaders: ['Content-Disposition'],
+    optionsSuccessStatus: 204,
     maxAge: 600,
   }),
 );
